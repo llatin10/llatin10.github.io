@@ -125,7 +125,7 @@
       margin: 8px 0 0;
     }
     .section-block.filtered-out,
-    .link-btn.filtered-out {
+    .link-item.filtered-out {
       display: none !important;
     }
     #filterEmpty {
@@ -177,6 +177,54 @@
       padding-top: 16px;
       border-top: 1px solid var(--border);
     }
+    .link-item { margin-bottom: 10px; }
+    .link-row { display: flex; gap: 8px; align-items: stretch; }
+    .link-row .link-btn { margin-bottom: 0; flex: 1; min-width: 0; }
+    .edit-btn {
+      flex-shrink: 0;
+      min-width: 68px;
+      padding: 0 10px;
+      font-size: 0.9rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .edit-btn.done { color: var(--accent); border-color: var(--accent); }
+    .edit-btn[aria-expanded="true"] { border-color: var(--accent); }
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+      padding: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .fields[hidden] { display: none; }
+    .fields label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .fields input[type="text"] { padding: 10px 12px; font-size: 0.95rem; }
+    .text-btn {
+      margin-top: 8px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--accent);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
     @media print {
       :root {
         --bg: #fff;
@@ -200,11 +248,14 @@
         page-break-inside: avoid;
       }
       #searchPanel,
+      .edit-btn,
+      .fields,
+      .text-btn,
       #filterEmpty {
         display: none !important;
       }
       .section-block.filtered-out,
-      .link-btn.filtered-out {
+      .link-item.filtered-out {
         display: block !important;
       }
     }
@@ -235,106 +286,8 @@
         <option value="https://app.tfd-bank.com">PROD — app.tfd-bank.com</option>
       </select>
     </div>
-    <div class="row">
-      <label for="pid">Portfolio ID (for paths with &#123;portfolioId&#125;)</label>
-      <input type="text" id="pid" value="PORTFOLIO_ID" inputmode="numeric" autocomplete="off" />
-    </div>
-    <div class="row">
-      <label for="token">Token (for &#123;token&#125;)</label>
-      <input type="text" id="token" value="TOKEN" autocomplete="off" />
-    </div>
-    <div class="row">
-      <label for="instrument">Instrument ID (for &#123;instrumentId&#125;)</label>
-      <input type="text" id="instrument" value="INSTRUMENT_ID" autocomplete="off" />
-    </div>
-    <div class="row">
-      <label for="conv">Conversation ID (for &#123;conversationId&#125;)</label>
-      <input type="text" id="conv" value="CONVERSATION_ID" autocomplete="off" />
-    </div>
-    <div class="row">
-      <label for="coupon">Coupon Code (for &#123;couponCode&#125;)</label>
-      <input type="text" id="coupon" value="COUPON_CODE" autocomplete="off" />
-    </div>
-    <div class="row">
-      <label for="loanRef">Loan Ref (for &#123;loanRef&#125;)</label>
-      <input type="text" id="loanRef" value="LOAN_REF" autocomplete="off" />
-    </div>
-    <div class="row">
-      <label for="loanTxnRef">Loan Txn Reference (for &#123;loanTxnReference&#125;)</label>
-      <input type="text" id="loanTxnRef" value="LOAN_TXN_REFERENCE" autocomplete="off" />
-    </div>
-    <div class="row">
-      <label for="r2pId">R2P ID (for &#123;r2pId&#125;)</label>
-      <input type="text" id="r2pId" value="R2P_ID" autocomplete="off" />
-    </div>
-    <div class="row">
-      <label for="cardId">Card ID (for &#123;cardId&#125;)</label>
-      <input type="text" id="cardId" value="CARD_ID" autocomplete="off" />
-    </div>
-    <div class="row">
-      <label for="offerId">Offer ID (for &#123;offerId&#125;)</label>
-      <input type="text" id="offerId" value="OFFER_ID" autocomplete="off" />
-    </div>
-    <div class="row">
-      <label for="amount">Amount (for &#123;amount&#125;)</label>
-      <input type="text" id="amount" value="AMOUNT" autocomplete="off" />
-    </div>
-    <div class="row">
-      <label for="currency">Currency (for &#123;currency&#125;)</label>
-      <input type="text" id="currency" value="USD" autocomplete="off" />
-    </div>
-    <div class="row">
-      <label for="origin">Origin — free trial ended, Android (for &#123;origin&#125;)</label>
-      <input type="text" id="origin" value="ORIGIN" autocomplete="off" />
-    </div>
-    <div class="row">
-      <label for="deeplinkPath">Deeplink Path — activation feature (for &#123;deeplinkPath&#125;)</label>
-      <input type="text" id="deeplinkPath" value="transfer" autocomplete="off" />
-    </div>
-    <div class="row">
-      <label for="blockName">Block Name — old chat (for &#123;blockName&#125;)</label>
-      <input type="text" id="blockName" value="BLOCK_NAME" autocomplete="off" />
-    </div>
-    <div class="row">
-      <label for="sourceKey">Source Key — chat (for &#123;sourceKey&#125;)</label>
-      <input type="text" id="sourceKey" value="SOURCE_KEY" autocomplete="off" />
-    </div>
-    <div class="row">
-      <label for="source">Source — chat (for &#123;source&#125;)</label>
-      <input type="text" id="source" value="SOURCE" autocomplete="off" />
-    </div>
-    <div class="row">
-      <label for="sourceId">Source ID — chat action (for &#123;sourceId&#125;)</label>
-      <input type="text" id="sourceId" value="SOURCE_ID" autocomplete="off" />
-    </div>
-    <div class="row">
-      <label for="messageText">Message Text — chat (for &#123;messageText&#125;)</label>
-      <input type="text" id="messageText" value="MESSAGE_TEXT" autocomplete="off" />
-    </div>
-    <div class="row">
-      <label for="entityId">Entity ID — securities review (for &#123;entityId&#125;)</label>
-      <input type="text" id="entityId" value="ENTITY_ID" autocomplete="off" />
-    </div>
-    <div class="row">
-      <label for="entityName">Entity Name — securities review (for &#123;entityName&#125;)</label>
-      <input type="text" id="entityName" value="ENTITY_NAME" autocomplete="off" />
-    </div>
-    <div class="row">
-      <label for="targetDeeplink">Target Deeplink — entrance (for &#123;deeplink&#125;)</label>
-      <input type="text" id="targetDeeplink" value="/portfolio" autocomplete="off" />
-    </div>
-    <div class="row">
-      <label for="otp">OTP — email OTP (for &#123;otp&#125;)</label>
-      <input type="text" id="otp" value="OTP" autocomplete="off" />
-    </div>
-    <div class="row">
-      <label for="segment">Segment — My Wealth Sells (for &#123;segment&#125;)</label>
-      <input type="text" id="segment" value="SECURITIES_TOTAL" autocomplete="off" />
-    </div>
-    <div class="row">
-      <label for="timePeriod">Time Period — My Wealth Sells (for &#123;timePeriod&#125;)</label>
-      <input type="text" id="timePeriod" value="YEARLY" autocomplete="off" />
-    </div>
+    <p class="search-hint">Links with a ✏️ button need values. Tap ✏️ to fill them in; empty fields use the default shown. Values are saved on this device and reused by every link with the same field.</p>
+    <button type="button" id="clearValues" class="text-btn">Clear saved values</button>
     <p class="warn" id="fileWarn" hidden>If you opened this file from <strong>Files</strong>, iOS may open links in Safari first — that is normal; the app should still open if links are verified.</p>
   </div>
 
@@ -350,130 +303,162 @@
       }
     })();
 
-    const CFG = JSON.parse("{\"title\": \"Deep links\", \"lead\": \"Tap a row to open the URL. Works in Safari (iOS) and Chrome (Android) if universal / app links are configured. Use HTTPS on a real device (hosted page, not file://) for the most reliable handoff to the app.\", \"sections\": [{\"title\": \"Settings\", \"items\": [{\"label\": \"Add partner\", \"path\": \"/portfolio/settings/add-partner\"}, {\"label\": \"Proxy identifier\", \"path\": \"/portfolio/settings/proxyidentifier\"}, {\"label\": \"Settings lobby \u2014 active\", \"path\": \"/portfolio/settings\"}, {\"label\": \"Settings \u2014 specific portfolio\", \"path\": \"/portfolios/{portfolioId}/settings\"}, {\"label\": \"Inbox \u2014 active\", \"path\": \"/portfolio/settings/inbox\"}, {\"label\": \"Inbox \u2014 specific portfolio\", \"path\": \"/portfolios/{portfolioId}/settings/inbox\"}, {\"label\": \"Change password\", \"path\": \"/portfolio/settings/password\"}, {\"label\": \"Documents \u2014 Account Statement (half year)\", \"path\": \"/portfolio/settings/reports/transactions\"}, {\"label\": \"Documents \u2014 Account Ownership\", \"path\": \"/portfolio/settings/reports/ownership\"}, {\"label\": \"Documents \u2014 Account summary\", \"path\": \"/portfolio/settings/reports/accountSummary\"}, {\"label\": \"Notifications\", \"path\": \"/portfolio/settings/notifications\"}, {\"label\": \"Notifications \u2014 Push tab (channel=PUSH)\", \"path\": \"/portfolio/settings/notifications?channel=PUSH\"}, {\"label\": \"Notifications \u2014 email/SMS (channel=OTHER)\", \"path\": \"/portfolio/settings/notifications?channel=OTHER\"}, {\"label\": \"Notifications \u2014 Personal insight (channel=PERSONAL_INSIGHT)\", \"path\": \"/portfolio/settings/notifications?channel=PERSONAL_INSIGHT\"}, {\"label\": \"OD Limits \u2014 active\", \"path\": \"/portfolio/settings/od-limits\"}, {\"label\": \"OD Limits \u2014 specific portfolio\", \"path\": \"/portfolios/{portfolioId}/settings/od-limits\"}, {\"label\": \"Open banking \u2014 My assets (OBI as TPP)\", \"path\": \"/portfolio/settings/obi-as-tpp\"}, {\"label\": \"Open banking \u2014 My assets (OBI as TPP), specific portfolio\", \"path\": \"/portfolios/{portfolioId}/settings/obi-as-tpp\"}, {\"label\": \"Select Plan (subscription)\", \"path\": \"/portfolio/settings/selectPlan\"}, {\"label\": \"Select Plan \u2014 ZERO\", \"path\": \"/portfolio/settings/selectPlan?plan=ZERO\"}, {\"label\": \"Select Plan \u2014 ONE\", \"path\": \"/portfolio/settings/selectPlan?plan=ONE\"}, {\"label\": \"Select Plan \u2014 ONE PLUS\", \"path\": \"/portfolio/settings/selectPlan?plan=ONE_PLUS\"}, {\"label\": \"Free trial ended \u2014 Android (uses Origin field)\", \"path\": \"/portfolio/endFreeTrial/{origin}\"}, {\"label\": \"Free trial ended \u2014 iOS\", \"path\": \"/portfolio/endFreeTrial\"}, {\"label\": \"Coupon Code Lobby (uses Coupon Code field)\", \"path\": \"/portfolio/settings/coupon-code/lobby?couponCode={couponCode}\"}, {\"label\": \"Activation \u2014 Fill Profile\", \"path\": \"/portfolio/settings/activation-main\"}, {\"label\": \"Activation \u2014 Transfer Funds\", \"path\": \"/portfolio/settings/activation/transfer\"}, {\"label\": \"Activation \u2014 feature screen (uses Deeplink Path field; iOS handles only transfer)\", \"path\": \"/portfolio/settings/activation/{deeplinkPath}\"}, {\"label\": \"Friend referral\", \"path\": \"/portfolio/settings/refer-a-friend\"}, {\"label\": \"About\", \"path\": \"/portfolio/settings/about\"}]}, {\"title\": \"Loans, Savings, Current account, Cards, Cheques, FCY, Pension\", \"items\": [{\"label\": \"Loans lobby\", \"path\": \"/portfolio/loans\"}, {\"label\": \"Specific loan\", \"path\": \"/portfolio/loans/loan/details?loanRef={loanRef}&loanTxnReference={loanTxnReference}\"}, {\"label\": \"Specific loan \u2014 open repayment\", \"path\": \"/portfolio/loans/loan/repayment?loanRef={loanRef}&loanTxnReference={loanTxnReference}\"}, {\"label\": \"New loan\", \"path\": \"/portfolio/loans/new_loan?offer_id={offerId}&amount={amount}\"}, {\"label\": \"Savings lobby \u2014 active\", \"path\": \"/portfolio/ils/deposits\"}, {\"label\": \"Savings \u2014 specific portfolio\", \"path\": \"/portfolios/{portfolioId}/ils/deposits\"}, {\"label\": \"Savings \u2014 specific currency (uses Currency field)\", \"path\": \"/portfolio/{currency}/deposits\"}, {\"label\": \"Current account (Movements)\", \"path\": \"/portfolio\"}, {\"label\": \"Current account \u2014 specific currency (uses Currency field)\", \"path\": \"/portfolio/{currency}\"}, {\"label\": \"Cards lobby\", \"path\": \"/portfolio/cards\"}, {\"label\": \"Specific card\", \"path\": \"/portfolio/cards/{cardId}\"}, {\"label\": \"Order new card\", \"path\": \"/portfolio/order_new_card\"}, {\"label\": \"Cheques lobby\", \"path\": \"/portfolio/cheques\"}, {\"label\": \"FCY lobby\", \"path\": \"/portfolio/fcy\"}, {\"label\": \"FCY \u2014 Convert\", \"path\": \"/portfolio/fcy/convert\"}, {\"label\": \"FCY \u2014 AutoFx (internal toggle)\", \"path\": \"/portfolio/fcy/autofx\"}, {\"label\": \"Pension\", \"path\": \"/portfolio/pension\"}]}, {\"title\": \"Payments & Mandates\", \"items\": [{\"label\": \"Payments lobby \u2014 active\", \"path\": \"/portfolio/payments\"}, {\"label\": \"Payments \u2014 specific portfolio\", \"path\": \"/portfolios/{portfolioId}/payments\"}, {\"label\": \"Transfer \u2014 active\", \"path\": \"/portfolio/payments/transfer\"}, {\"label\": \"Transfer \u2014 specific portfolio\", \"path\": \"/portfolios/{portfolioId}/payments/transfer\"}, {\"label\": \"R2P \u2014 create request\", \"path\": \"/portfolio/payments/r2p-create\"}, {\"label\": \"R2P \u2014 sync redirect (uses R2P ID field)\", \"path\": \"/portfolio/payments/r2p-sync?id={r2pId}\"}, {\"label\": \"Mandates (direct debit)\", \"path\": \"/portfolio/direct-debit\"}]}, {\"title\": \"Open Banking\", \"items\": [{\"label\": \"My accounts\", \"path\": \"/openbanking/accounts\"}, {\"label\": \"My assets\", \"path\": \"/openbanking/assets\"}, {\"label\": \"Create new consent\", \"path\": \"/openbanking/create\"}, {\"label\": \"Consent management\", \"path\": \"/openbanking/consent-management\"}, {\"label\": \"Open Banking Out \u2014 account selection (sample sessionDataKey)\", \"path\": \"/openbanking/accountSelection?sessionDataKey=12fe5ac9-c2fe-42d5-bc29-f3ed0ec043f7\"}, {\"label\": \"Third-party consents (Android)\", \"path\": \"/openbanking/third-party-consents\"}]}, {\"title\": \"Securities\", \"items\": [{\"label\": \"Securities lobby\", \"path\": \"/portfolio/securities\"}, {\"label\": \"Order Book\", \"path\": \"/portfolio/securities/order-book\"}, {\"label\": \"Store\", \"path\": \"/portfolio/securities/store\"}, {\"label\": \"Store \u2014 index mutual funds\", \"path\": \"/portfolio/securities/indexMutualFunds\"}, {\"label\": \"Store \u2014 active mutual funds\", \"path\": \"/portfolio/securities/activeMutualFunds\"}, {\"label\": \"Store \u2014 TASE ETFs\", \"path\": \"/portfolio/securities/taseEtfs\"}, {\"label\": \"Store \u2014 foreign funds\", \"path\": \"/portfolio/securities/foreignFunds\"}, {\"label\": \"Sectors (example: TECHNOLOGY)\", \"path\": \"/portfolio/securities/sectors?sectorName=TECHNOLOGY\"}, {\"label\": \"Asset page \u2014 instrumentId\", \"path\": \"/portfolio/securities/assetPage?instrumentId={instrumentId}\"}, {\"label\": \"Asset page \u2014 QQQ / US_EXCHANGES\", \"path\": \"/portfolio/securities/assetPage?symbol=QQQ&exchangeGroup=US_EXCHANGES\"}, {\"label\": \"Recurring orders\", \"path\": \"/portfolio/securities/recurringOrders\"}, {\"label\": \"Popular recurring orders\", \"path\": \"/portfolio/securities/popularRecurringOrders\"}, {\"label\": \"ETF\", \"path\": \"/portfolio/securities/etf\"}, {\"label\": \"Mutual funds\", \"path\": \"/portfolio/securities/mutualFunds\"}, {\"label\": \"TLV125\", \"path\": \"/portfolio/securities/tlv125\"}, {\"label\": \"Crypto currency ETFs\", \"path\": \"/portfolio/securities/cryptoCurrencyEtfs\"}, {\"label\": \"Crypto lobby (Android)\", \"path\": \"/portfolio/crypto\"}]}, {\"title\": \"Mobility, Notifications, Communications\", \"items\": [{\"label\": \"Mobility \u2014 statuses\", \"path\": \"/portfolio/mobility/statuses\"}, {\"label\": \"Notification center\", \"path\": \"/notificationCenter\"}, {\"label\": \"Twilio \u2014 video (uses Token field)\", \"path\": \"/communications/video?token={token}\"}, {\"label\": \"Chat (old) \u2014 active\", \"path\": \"/communications/chat\"}, {\"label\": \"Chat (old) \u2014 specific block (uses Block Name field)\", \"path\": \"/communications/chat?block_name={blockName}\"}, {\"label\": \"Chat (old) \u2014 specific portfolio (uses Block Name field)\", \"path\": \"/communications/chat/{portfolioId}?block_name={blockName}\"}, {\"label\": \"Chat (new) \u2014 main\", \"path\": \"/communications/conversations/main\"}, {\"label\": \"Chat (new) \u2014 trigger insight (uses Source Key / Source / Message Text)\", \"path\": \"/communications/conversations/main/trigger-insight?source_key={sourceKey}&source={source}&message_text={messageText}\"}, {\"label\": \"Chat (new) \u2014 new message (uses Source Key / Source / Message Text)\", \"path\": \"/communications/conversations/main/new-message?source_key={sourceKey}&source={source}&message_text={messageText}\"}, {\"label\": \"Chat (new) \u2014 chat action (uses Source ID / Source Key / Source)\", \"path\": \"/communications/conversations/main/action?source_id={sourceId}&source_key={sourceKey}&source={source}\"}, {\"label\": \"Chat (new) \u2014 push trigger (Android)\", \"path\": \"/communications/conversations/main/push_trigger\"}, {\"label\": \"Chat (new) \u2014 conversation\", \"path\": \"/communications/conversations/{conversationId}\"}, {\"label\": \"Chat (new) \u2014 securities conversation (Android, NEW_CHAT_SUB_DAVID)\", \"path\": \"/communications/conversations/securities\"}, {\"label\": \"Chat (new) \u2014 generate securities review (Android; uses Source Key / Source / Entity ID / Entity Name)\", \"path\": \"/communications/conversations/securities_review?source_key={sourceKey}&source={source}&entityId={entityId}&entityName={entityName}\"}, {\"label\": \"Ella intro\", \"path\": \"/communications/conversations/main/intro\"}, {\"label\": \"Attach Agent (banker)\", \"path\": \"/actions/attach_agent\"}, {\"label\": \"Open Banking \u2014 Payment Initiation\", \"path\": \"/openbanking/paymentinitiation?sessionDataKey=<sessionDataKey>\"}, {\"label\": \"Dashboard \u2014 Actions search page\", \"path\": \"/portfolio/action-search-page\"}, {\"label\": \"Ella OS \u2014 Actions lobby\", \"path\": \"/portfolio/agent-action\"}]}, {\"title\": \"App entry, Onboarding, My Wealth\", \"items\": [{\"label\": \"Login (Android)\", \"path\": \"/login\"}, {\"label\": \"Entrance with a target deeplink (Android; uses Target Deeplink field)\", \"path\": \"/entrance?deeplink={deeplink}\"}, {\"label\": \"Onboarding \u2014 Email OTP (uses OTP field)\", \"path\": \"/mail?otp={otp}\"}, {\"label\": \"My Wealth Sells \u2014 fee & transaction details (Android; uses Segment / Time Period)\", \"path\": \"/my-wealth-sells/detail/{segment}/{timePeriod}\"}]}]}");
+    const CFG = JSON.parse("{\"title\": \"Deep links\", \"lead\": \"Tap a row to open the URL. Works in Safari (iOS) and Chrome (Android) if universal / app links are configured. Use HTTPS on a real device (hosted page, not file://) for the most reliable handoff to the app.\", \"sections\": [{\"title\": \"Settings\", \"items\": [{\"label\": \"Add partner\", \"path\": \"/portfolio/settings/add-partner\"}, {\"label\": \"Proxy identifier\", \"path\": \"/portfolio/settings/proxyidentifier\"}, {\"label\": \"Settings lobby \u2014 active\", \"path\": \"/portfolio/settings\"}, {\"label\": \"Settings \u2014 specific portfolio\", \"path\": \"/portfolios/{portfolioId}/settings\"}, {\"label\": \"Inbox \u2014 active\", \"path\": \"/portfolio/settings/inbox\"}, {\"label\": \"Inbox \u2014 specific portfolio\", \"path\": \"/portfolios/{portfolioId}/settings/inbox\"}, {\"label\": \"Change password\", \"path\": \"/portfolio/settings/password\"}, {\"label\": \"Documents \u2014 Account Statement (half year)\", \"path\": \"/portfolio/settings/reports/transactions\"}, {\"label\": \"Documents \u2014 Account Ownership\", \"path\": \"/portfolio/settings/reports/ownership\"}, {\"label\": \"Documents \u2014 Account summary\", \"path\": \"/portfolio/settings/reports/accountSummary\"}, {\"label\": \"Notifications\", \"path\": \"/portfolio/settings/notifications\"}, {\"label\": \"Notifications \u2014 Push tab (channel=PUSH)\", \"path\": \"/portfolio/settings/notifications?channel=PUSH\"}, {\"label\": \"Notifications \u2014 email/SMS (channel=OTHER)\", \"path\": \"/portfolio/settings/notifications?channel=OTHER\"}, {\"label\": \"Notifications \u2014 Personal insight (channel=PERSONAL_INSIGHT)\", \"path\": \"/portfolio/settings/notifications?channel=PERSONAL_INSIGHT\"}, {\"label\": \"OD Limits \u2014 active\", \"path\": \"/portfolio/settings/od-limits\"}, {\"label\": \"OD Limits \u2014 specific portfolio\", \"path\": \"/portfolios/{portfolioId}/settings/od-limits\"}, {\"label\": \"Open banking \u2014 My assets (OBI as TPP)\", \"path\": \"/portfolio/settings/obi-as-tpp\"}, {\"label\": \"Open banking \u2014 My assets (OBI as TPP), specific portfolio\", \"path\": \"/portfolios/{portfolioId}/settings/obi-as-tpp\"}, {\"label\": \"Select Plan (subscription)\", \"path\": \"/portfolio/settings/selectPlan\"}, {\"label\": \"Select Plan \u2014 ZERO\", \"path\": \"/portfolio/settings/selectPlan?plan=ZERO\"}, {\"label\": \"Select Plan \u2014 ONE\", \"path\": \"/portfolio/settings/selectPlan?plan=ONE\"}, {\"label\": \"Select Plan \u2014 ONE PLUS\", \"path\": \"/portfolio/settings/selectPlan?plan=ONE_PLUS\"}, {\"label\": \"Free trial ended \u2014 Android\", \"path\": \"/portfolio/endFreeTrial/{origin}\"}, {\"label\": \"Free trial ended \u2014 iOS\", \"path\": \"/portfolio/endFreeTrial\"}, {\"label\": \"Coupon Code Lobby\", \"path\": \"/portfolio/settings/coupon-code/lobby?couponCode={couponCode}\"}, {\"label\": \"Activation \u2014 Fill Profile\", \"path\": \"/portfolio/settings/activation-main\"}, {\"label\": \"Activation \u2014 Transfer Funds\", \"path\": \"/portfolio/settings/activation/transfer\"}, {\"label\": \"Activation \u2014 feature screen\", \"path\": \"/portfolio/settings/activation/{deeplinkPath}\"}, {\"label\": \"Friend referral\", \"path\": \"/portfolio/settings/refer-a-friend\"}, {\"label\": \"About\", \"path\": \"/portfolio/settings/about\"}]}, {\"title\": \"Loans, Savings, Current account, Cards, Cheques, FCY, Pension\", \"items\": [{\"label\": \"Loans lobby\", \"path\": \"/portfolio/loans\"}, {\"label\": \"Specific loan\", \"path\": \"/portfolio/loans/loan/details?loanRef={loanRef}&loanTxnReference={loanTxnReference}\"}, {\"label\": \"Specific loan \u2014 open repayment\", \"path\": \"/portfolio/loans/loan/repayment?loanRef={loanRef}&loanTxnReference={loanTxnReference}\"}, {\"label\": \"New loan\", \"path\": \"/portfolio/loans/new_loan?offer_id={offerId}&amount={amount}\"}, {\"label\": \"Savings lobby \u2014 active\", \"path\": \"/portfolio/ils/deposits\"}, {\"label\": \"Savings \u2014 specific portfolio\", \"path\": \"/portfolios/{portfolioId}/ils/deposits\"}, {\"label\": \"Savings \u2014 specific currency\", \"path\": \"/portfolio/{currency}/deposits\"}, {\"label\": \"Current account (Movements)\", \"path\": \"/portfolio\"}, {\"label\": \"Current account \u2014 specific currency\", \"path\": \"/portfolio/{currency}\"}, {\"label\": \"Cards lobby\", \"path\": \"/portfolio/cards\"}, {\"label\": \"Specific card\", \"path\": \"/portfolio/cards/{cardId}\"}, {\"label\": \"Order new card\", \"path\": \"/portfolio/order_new_card\"}, {\"label\": \"Cheques lobby\", \"path\": \"/portfolio/cheques\"}, {\"label\": \"FCY lobby\", \"path\": \"/portfolio/fcy\"}, {\"label\": \"FCY \u2014 Convert\", \"path\": \"/portfolio/fcy/convert\"}, {\"label\": \"FCY \u2014 AutoFx (internal toggle)\", \"path\": \"/portfolio/fcy/autofx\"}, {\"label\": \"Pension\", \"path\": \"/portfolio/pension\"}]}, {\"title\": \"Payments & Mandates\", \"items\": [{\"label\": \"Payments lobby \u2014 active\", \"path\": \"/portfolio/payments\"}, {\"label\": \"Payments \u2014 specific portfolio\", \"path\": \"/portfolios/{portfolioId}/payments\"}, {\"label\": \"Transfer \u2014 active\", \"path\": \"/portfolio/payments/transfer\"}, {\"label\": \"Transfer \u2014 specific portfolio\", \"path\": \"/portfolios/{portfolioId}/payments/transfer\"}, {\"label\": \"R2P \u2014 create request\", \"path\": \"/portfolio/payments/r2p-create\"}, {\"label\": \"R2P \u2014 sync redirect\", \"path\": \"/portfolio/payments/r2p-sync?id={r2pId}\"}, {\"label\": \"Mandates (direct debit)\", \"path\": \"/portfolio/direct-debit\"}]}, {\"title\": \"Open Banking\", \"items\": [{\"label\": \"My accounts\", \"path\": \"/openbanking/accounts\"}, {\"label\": \"My assets\", \"path\": \"/openbanking/assets\"}, {\"label\": \"Create new consent\", \"path\": \"/openbanking/create\"}, {\"label\": \"Consent management\", \"path\": \"/openbanking/consent-management\"}, {\"label\": \"Open Banking Out \u2014 account selection (sample sessionDataKey)\", \"path\": \"/openbanking/accountSelection?sessionDataKey=12fe5ac9-c2fe-42d5-bc29-f3ed0ec043f7\"}, {\"label\": \"Third-party consents (Android)\", \"path\": \"/openbanking/third-party-consents\"}]}, {\"title\": \"Securities\", \"items\": [{\"label\": \"Securities lobby\", \"path\": \"/portfolio/securities\"}, {\"label\": \"Order Book\", \"path\": \"/portfolio/securities/order-book\"}, {\"label\": \"Store\", \"path\": \"/portfolio/securities/store\"}, {\"label\": \"Store \u2014 index mutual funds\", \"path\": \"/portfolio/securities/indexMutualFunds\"}, {\"label\": \"Store \u2014 active mutual funds\", \"path\": \"/portfolio/securities/activeMutualFunds\"}, {\"label\": \"Store \u2014 TASE ETFs\", \"path\": \"/portfolio/securities/taseEtfs\"}, {\"label\": \"Store \u2014 foreign funds\", \"path\": \"/portfolio/securities/foreignFunds\"}, {\"label\": \"Sectors (example: TECHNOLOGY)\", \"path\": \"/portfolio/securities/sectors?sectorName=TECHNOLOGY\"}, {\"label\": \"Asset page \u2014 instrumentId\", \"path\": \"/portfolio/securities/assetPage?instrumentId={instrumentId}\"}, {\"label\": \"Asset page \u2014 QQQ / US_EXCHANGES\", \"path\": \"/portfolio/securities/assetPage?symbol=QQQ&exchangeGroup=US_EXCHANGES\"}, {\"label\": \"Recurring orders\", \"path\": \"/portfolio/securities/recurringOrders\"}, {\"label\": \"Popular recurring orders\", \"path\": \"/portfolio/securities/popularRecurringOrders\"}, {\"label\": \"ETF\", \"path\": \"/portfolio/securities/etf\"}, {\"label\": \"Mutual funds\", \"path\": \"/portfolio/securities/mutualFunds\"}, {\"label\": \"TLV125\", \"path\": \"/portfolio/securities/tlv125\"}, {\"label\": \"Crypto currency ETFs\", \"path\": \"/portfolio/securities/cryptoCurrencyEtfs\"}, {\"label\": \"Crypto lobby (Android)\", \"path\": \"/portfolio/crypto\"}]}, {\"title\": \"Mobility, Notifications, Communications\", \"items\": [{\"label\": \"Mobility \u2014 statuses\", \"path\": \"/portfolio/mobility/statuses\"}, {\"label\": \"Notification center\", \"path\": \"/notificationCenter\"}, {\"label\": \"Twilio \u2014 video\", \"path\": \"/communications/video?token={token}\"}, {\"label\": \"Chat (old) \u2014 active\", \"path\": \"/communications/chat\"}, {\"label\": \"Chat (old) \u2014 specific block\", \"path\": \"/communications/chat?block_name={blockName}\"}, {\"label\": \"Chat (old) \u2014 specific portfolio\", \"path\": \"/communications/chat/{portfolioId}?block_name={blockName}\"}, {\"label\": \"Chat (new) \u2014 main\", \"path\": \"/communications/conversations/main\"}, {\"label\": \"Chat (new) \u2014 trigger insight\", \"path\": \"/communications/conversations/main/trigger-insight?source_key={sourceKey}&source={source}&message_text={messageText}\"}, {\"label\": \"Chat (new) \u2014 new message\", \"path\": \"/communications/conversations/main/new-message?source_key={sourceKey}&source={source}&message_text={messageText}\"}, {\"label\": \"Chat (new) \u2014 chat action\", \"path\": \"/communications/conversations/main/action?source_id={sourceId}&source_key={sourceKey}&source={source}\"}, {\"label\": \"Chat (new) \u2014 push trigger (Android)\", \"path\": \"/communications/conversations/main/push_trigger\"}, {\"label\": \"Chat (new) \u2014 conversation\", \"path\": \"/communications/conversations/{conversationId}\"}, {\"label\": \"Chat (new) \u2014 securities conversation (Android, NEW_CHAT_SUB_DAVID)\", \"path\": \"/communications/conversations/securities\"}, {\"label\": \"Chat (new) \u2014 generate securities review (Android)\", \"path\": \"/communications/conversations/securities_review?source_key={sourceKey}&source={source}&entityId={entityId}&entityName={entityName}\"}, {\"label\": \"Ella intro\", \"path\": \"/communications/conversations/main/intro\"}, {\"label\": \"Attach Agent (banker)\", \"path\": \"/actions/attach_agent\"}, {\"label\": \"Open Banking \u2014 Payment Initiation\", \"path\": \"/openbanking/paymentinitiation?sessionDataKey=<sessionDataKey>\"}, {\"label\": \"Dashboard \u2014 Actions search page\", \"path\": \"/portfolio/action-search-page\"}, {\"label\": \"Ella OS \u2014 Actions lobby\", \"path\": \"/portfolio/agent-action\"}]}, {\"title\": \"App entry, Onboarding, My Wealth\", \"items\": [{\"label\": \"Login (Android)\", \"path\": \"/login\"}, {\"label\": \"Entrance with a target deeplink (Android)\", \"path\": \"/entrance?deeplink={deeplink}\"}, {\"label\": \"Onboarding \u2014 Email OTP\", \"path\": \"/mail?otp={otp}\"}, {\"label\": \"My Wealth Sells \u2014 fee & transaction details (Android)\", \"path\": \"/my-wealth-sells/detail/{segment}/{timePeriod}\"}]}]}");
+    const FIELDS = [{"token": "portfolioId", "label": "Portfolio ID", "def": "PORTFOLIO_ID"}, {"token": "token", "label": "Token", "def": "TOKEN"}, {"token": "instrumentId", "label": "Instrument ID", "def": "INSTRUMENT_ID"}, {"token": "conversationId", "label": "Conversation ID", "def": "CONVERSATION_ID"}, {"token": "couponCode", "label": "Coupon Code", "def": "COUPON_CODE"}, {"token": "loanRef", "label": "Loan Ref", "def": "LOAN_REF"}, {"token": "loanTxnReference", "label": "Loan Txn Reference", "def": "LOAN_TXN_REFERENCE"}, {"token": "r2pId", "label": "R2P ID", "def": "R2P_ID"}, {"token": "cardId", "label": "Card ID", "def": "CARD_ID"}, {"token": "offerId", "label": "Offer ID", "def": "OFFER_ID"}, {"token": "amount", "label": "Amount", "def": "AMOUNT"}, {"token": "currency", "label": "Currency", "def": "USD"}, {"token": "origin", "label": "Origin", "def": "ORIGIN"}, {"token": "deeplinkPath", "label": "Deeplink Path", "def": "transfer"}, {"token": "blockName", "label": "Block Name", "def": "BLOCK_NAME"}, {"token": "sourceKey", "label": "Source Key", "def": "SOURCE_KEY"}, {"token": "source", "label": "Source", "def": "SOURCE"}, {"token": "sourceId", "label": "Source ID", "def": "SOURCE_ID"}, {"token": "messageText", "label": "Message Text", "def": "MESSAGE_TEXT"}, {"token": "entityId", "label": "Entity ID", "def": "ENTITY_ID"}, {"token": "entityName", "label": "Entity Name", "def": "ENTITY_NAME"}, {"token": "deeplink", "label": "Target Deeplink", "def": "/portfolio"}, {"token": "otp", "label": "OTP", "def": "OTP"}, {"token": "segment", "label": "Segment", "def": "SECURITIES_TOTAL"}, {"token": "timePeriod", "label": "Time Period", "def": "YEARLY"}];
+    const FIELD = Object.fromEntries(FIELDS.map(function (f) { return [f.token, f]; }));
+    const STORE_KEY = "deeplinks.fieldValues.v1";
+    const ENV_KEY = "deeplinks.env.v1";
 
-    function qs() {
-      return {
-        pid: document.getElementById("pid").value.trim() || "PORTFOLIO_ID",
-        token: document.getElementById("token").value.trim() || "TOKEN",
-        instrument: document.getElementById("instrument").value.trim() || "INSTRUMENT_ID",
-        conv: document.getElementById("conv").value.trim() || "CONVERSATION_ID",
-        coupon: document.getElementById("coupon").value.trim() || "COUPON_CODE",
-        loanRef: document.getElementById("loanRef").value.trim() || "LOAN_REF",
-        loanTxnRef: document.getElementById("loanTxnRef").value.trim() || "LOAN_TXN_REFERENCE",
-        r2pId: document.getElementById("r2pId").value.trim() || "R2P_ID",
-        cardId: document.getElementById("cardId").value.trim() || "CARD_ID",
-        offerId: document.getElementById("offerId").value.trim() || "OFFER_ID",
-        amount: document.getElementById("amount").value.trim() || "AMOUNT",
-        currency: document.getElementById("currency").value.trim() || "USD",
-        origin: document.getElementById("origin").value.trim() || "ORIGIN",
-        deeplinkPath: document.getElementById("deeplinkPath").value.trim() || "transfer",
-        blockName: document.getElementById("blockName").value.trim() || "BLOCK_NAME",
-        sourceKey: document.getElementById("sourceKey").value.trim() || "SOURCE_KEY",
-        source: document.getElementById("source").value.trim() || "SOURCE",
-        sourceId: document.getElementById("sourceId").value.trim() || "SOURCE_ID",
-        messageText: document.getElementById("messageText").value.trim() || "MESSAGE_TEXT",
-        entityId: document.getElementById("entityId").value.trim() || "ENTITY_ID",
-        entityName: document.getElementById("entityName").value.trim() || "ENTITY_NAME",
-        targetDeeplink: document.getElementById("targetDeeplink").value.trim() || "/portfolio",
-        otp: document.getElementById("otp").value.trim() || "OTP",
-        segment: document.getElementById("segment").value.trim() || "SECURITIES_TOTAL",
-        timePeriod: document.getElementById("timePeriod").value.trim() || "YEARLY",
-      };
+    function loadJson(key) {
+      try { return JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (e) { return {}; }
+    }
+    function save(key, value) {
+      try { localStorage.setItem(key, typeof value === "string" ? value : JSON.stringify(value)); } catch (e) {}
     }
 
-    function base() {
-      return document.getElementById("env").value.replace(/\/$/, "");
+    const vals = loadJson(STORE_KEY);
+    const openItems = new Set();
+    let registry = [];
+
+    function tokensOf(path) {
+      const seen = [];
+      (path.match(/\{(\w+)\}/g) || []).forEach(function (m) {
+        const t = m.slice(1, -1);
+        if (FIELD[t] && seen.indexOf(t) < 0) seen.push(t);
+      });
+      return seen;
+    }
+    function valueOf(t) { return (vals[t] || "").trim() || FIELD[t].def; }
+    function base() { return document.getElementById("env").value.replace(/\/$/, ""); }
+    function itemHref(path) {
+      const p = path.replace(/\{(\w+)\}/g, function (m, t) { return FIELD[t] ? encodeURIComponent(valueOf(t)) : m; });
+      return base() + (p.startsWith("/") ? p : "/" + p);
     }
 
-    function expandPath(template, q) {
-      return template
-        .replace(/{portfolioId}/g, encodeURIComponent(q.pid))
-        .replace(/{token}/g, encodeURIComponent(q.token))
-        .replace(/{instrumentId}/g, encodeURIComponent(q.instrument))
-        .replace(/{conversationId}/g, encodeURIComponent(q.conv))
-        .replace(/{couponCode}/g, encodeURIComponent(q.coupon))
-        .replace(/{loanRef}/g, encodeURIComponent(q.loanRef))
-        .replace(/{loanTxnReference}/g, encodeURIComponent(q.loanTxnRef))
-        .replace(/{r2pId}/g, encodeURIComponent(q.r2pId))
-        .replace(/{cardId}/g, encodeURIComponent(q.cardId))
-        .replace(/{offerId}/g, encodeURIComponent(q.offerId))
-        .replace(/{amount}/g, encodeURIComponent(q.amount))
-        .replace(/{currency}/g, encodeURIComponent(q.currency))
-        .replace(/{origin}/g, encodeURIComponent(q.origin))
-        .replace(/{deeplinkPath}/g, encodeURIComponent(q.deeplinkPath))
-        .replace(/{blockName}/g, encodeURIComponent(q.blockName))
-        .replace(/{sourceKey}/g, encodeURIComponent(q.sourceKey))
-        .replace(/{source}/g, encodeURIComponent(q.source))
-        .replace(/{sourceId}/g, encodeURIComponent(q.sourceId))
-        .replace(/{messageText}/g, encodeURIComponent(q.messageText))
-        .replace(/{entityId}/g, encodeURIComponent(q.entityId))
-        .replace(/{entityName}/g, encodeURIComponent(q.entityName))
-        .replace(/{deeplink}/g, encodeURIComponent(q.targetDeeplink))
-        .replace(/{otp}/g, encodeURIComponent(q.otp))
-        .replace(/{segment}/g, encodeURIComponent(q.segment))
-        .replace(/{timePeriod}/g, encodeURIComponent(q.timePeriod));
+    function updateEntry(e) {
+      const url = itemHref(e.path);
+      e.a.href = url;
+      e.small.textContent = url;
+      e.wrap.dataset.filterHref = url.toLowerCase();
+      if (e.btn) {
+        const filled = e.tokens.filter(function (t) { return (vals[t] || "").trim(); }).length;
+        const done = filled === e.tokens.length;
+        e.btn.classList.toggle("done", done);
+        e.btn.textContent = (done ? "✓ " : "✏️ ") + filled + "/" + e.tokens.length;
+        e.btn.setAttribute("aria-label", "Edit fields for " + e.label + ", " + filled + " of " + e.tokens.length + " filled");
+      }
     }
+    function refreshAll() { registry.forEach(updateEntry); applyLinkFilter(); }
 
-    function itemHref(b, q, pathTemplate) {
-      const path = expandPath(pathTemplate, q);
-      return b + (path.startsWith("/") ? path : "/" + path);
+    function onFieldInput(ev) {
+      const input = ev.target;
+      const t = input.dataset.token;
+      vals[t] = input.value;
+      if (!input.value.trim()) delete vals[t];
+      save(STORE_KEY, vals);
+      document.querySelectorAll('input[data-token="' + t + '"]').forEach(function (other) {
+        if (other !== input) other.value = input.value;
+      });
+      refreshAll();
     }
 
     function render() {
-      const b = base();
-      const q = qs();
       const root = document.getElementById("sections");
       root.innerHTML = "";
-      const sections = CFG.sections || [];
-      for (const block of sections) {
-        const wrap = document.createElement("div");
-        wrap.className = "section-block";
+      registry = [];
+      (CFG.sections || []).forEach(function (block, si) {
+        const sec = document.createElement("div");
+        sec.className = "section-block";
         const h2 = document.createElement("h2");
         h2.textContent = block.title || "";
-        wrap.appendChild(h2);
-        for (const item of block.items || []) {
-          const url = itemHref(b, q, item.path || "");
+        sec.appendChild(h2);
+        (block.items || []).forEach(function (item, ii) {
+          const id = "i" + si + "-" + ii;
+          const path = item.path || "";
+          const label = item.label || "";
+          const tokens = tokensOf(path);
+          const wrap = document.createElement("div");
+          wrap.className = "link-item";
+          wrap.dataset.filterLabel = label.toLowerCase();
+          wrap.dataset.filterPath = path.toLowerCase();
+          const row = document.createElement("div");
+          row.className = "link-row";
           const a = document.createElement("a");
           a.className = "link-btn";
-          a.href = url;
           a.rel = "noopener noreferrer";
-          a.dataset.filterLabel = (item.label || "").toLowerCase();
-          a.dataset.filterPath = (item.path || "").toLowerCase();
-          a.dataset.filterHref = url.toLowerCase();
-          a.innerHTML = (item.label || "") + "<small>" + url + "</small>";
-          wrap.appendChild(a);
-        }
-        root.appendChild(wrap);
-      }
-      applyLinkFilter();
+          a.appendChild(document.createTextNode(label));
+          const small = document.createElement("small");
+          a.appendChild(small);
+          row.appendChild(a);
+          wrap.appendChild(row);
+          const entry = { path: path, label: label, tokens: tokens, wrap: wrap, a: a, small: small, btn: null };
+          if (tokens.length) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "edit-btn";
+            btn.setAttribute("aria-controls", id + "-fields");
+            btn.setAttribute("aria-expanded", openItems.has(id) ? "true" : "false");
+            row.appendChild(btn);
+            const panel = document.createElement("div");
+            panel.className = "fields";
+            panel.id = id + "-fields";
+            panel.hidden = !openItems.has(id);
+            tokens.forEach(function (t) {
+              const f = FIELD[t];
+              const cell = document.createElement("div");
+              const lab = document.createElement("label");
+              lab.htmlFor = id + "-" + t;
+              lab.textContent = f.label;
+              const inp = document.createElement("input");
+              inp.type = "text";
+              inp.id = id + "-" + t;
+              inp.dataset.token = t;
+              inp.autocomplete = "off";
+              inp.autocapitalize = "off";
+              inp.spellcheck = false;
+              inp.placeholder = f.def;
+              inp.value = vals[t] || "";
+              inp.addEventListener("input", onFieldInput);
+              cell.appendChild(lab);
+              cell.appendChild(inp);
+              panel.appendChild(cell);
+            });
+            wrap.appendChild(panel);
+            btn.addEventListener("click", function () {
+              const open = panel.hidden;
+              panel.hidden = !open;
+              btn.setAttribute("aria-expanded", open ? "true" : "false");
+              if (open) { openItems.add(id); const first = panel.querySelector("input"); if (first) first.focus(); }
+              else { openItems.delete(id); }
+            });
+            entry.btn = btn;
+          }
+          sec.appendChild(wrap);
+          registry.push(entry);
+        });
+        root.appendChild(sec);
+      });
+      refreshAll();
     }
 
     function applyLinkFilter() {
       const needle = (document.getElementById("linkFilter").value || "").trim().toLowerCase();
-      const clearBtn = document.getElementById("linkFilterClear");
-      clearBtn.hidden = needle.length === 0;
-      const blocks = document.querySelectorAll(".section-block");
+      document.getElementById("linkFilterClear").hidden = needle.length === 0;
       let visibleCount = 0;
-      for (const block of blocks) {
+      document.querySelectorAll(".section-block").forEach(function (block) {
         let anyInBlock = false;
-        const links = block.querySelectorAll("a.link-btn");
-        for (const a of links) {
+        block.querySelectorAll(".link-item").forEach(function (it) {
           let show = true;
           if (needle.length > 0) {
-            const hay = (a.dataset.filterLabel || "") + "\n" + (a.dataset.filterPath || "") + "\n" + (a.dataset.filterHref || "");
+            const hay = (it.dataset.filterLabel || "") + "\n" + (it.dataset.filterPath || "") + "\n" + (it.dataset.filterHref || "");
             show = hay.includes(needle);
           }
-          a.classList.toggle("filtered-out", !show);
-          if (show) {
-            anyInBlock = true;
-            visibleCount++;
-          }
-        }
+          it.classList.toggle("filtered-out", !show);
+          if (show) { anyInBlock = true; visibleCount++; }
+        });
         block.classList.toggle("filtered-out", needle.length > 0 && !anyInBlock);
-      }
-      const emptyEl = document.getElementById("filterEmpty");
-      emptyEl.hidden = needle.length === 0 || visibleCount > 0;
+      });
+      document.getElementById("filterEmpty").hidden = needle.length === 0 || visibleCount > 0;
     }
 
     document.getElementById("linkFilter").addEventListener("input", applyLinkFilter);
@@ -483,32 +468,20 @@
       document.getElementById("linkFilter").focus();
     });
 
-    document.getElementById("env").addEventListener("change", render);
-    document.getElementById("pid").addEventListener("input", render);
-    document.getElementById("token").addEventListener("input", render);
-    document.getElementById("instrument").addEventListener("input", render);
-    document.getElementById("conv").addEventListener("input", render);
-    document.getElementById("coupon").addEventListener("input", render);
-    document.getElementById("loanRef").addEventListener("input", render);
-    document.getElementById("loanTxnRef").addEventListener("input", render);
-    document.getElementById("r2pId").addEventListener("input", render);
-    document.getElementById("cardId").addEventListener("input", render);
-    document.getElementById("offerId").addEventListener("input", render);
-    document.getElementById("amount").addEventListener("input", render);
-    document.getElementById("currency").addEventListener("input", render);
-    document.getElementById("origin").addEventListener("input", render);
-    document.getElementById("deeplinkPath").addEventListener("input", render);
-    document.getElementById("blockName").addEventListener("input", render);
-    document.getElementById("sourceKey").addEventListener("input", render);
-    document.getElementById("source").addEventListener("input", render);
-    document.getElementById("sourceId").addEventListener("input", render);
-    document.getElementById("messageText").addEventListener("input", render);
-    document.getElementById("entityId").addEventListener("input", render);
-    document.getElementById("entityName").addEventListener("input", render);
-    document.getElementById("targetDeeplink").addEventListener("input", render);
-    document.getElementById("otp").addEventListener("input", render);
-    document.getElementById("segment").addEventListener("input", render);
-    document.getElementById("timePeriod").addEventListener("input", render);
+    const envSel = document.getElementById("env");
+    try {
+      const savedEnv = localStorage.getItem(ENV_KEY);
+      if (savedEnv && Array.prototype.some.call(envSel.options, function (o) { return o.value === savedEnv; })) envSel.value = savedEnv;
+    } catch (e) {}
+    envSel.addEventListener("change", function () { save(ENV_KEY, envSel.value); refreshAll(); });
+
+    document.getElementById("clearValues").addEventListener("click", function () {
+      Object.keys(vals).forEach(function (k) { delete vals[k]; });
+      save(STORE_KEY, vals);
+      document.querySelectorAll("input[data-token]").forEach(function (i) { i.value = ""; });
+      refreshAll();
+    });
+
     render();
   </script>
 </body>
